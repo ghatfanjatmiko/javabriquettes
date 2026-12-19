@@ -222,16 +222,39 @@
 
       var submitBtn = form.querySelector('button[type="submit"]');
       var originalText = submitBtn.textContent;
+      var errorBox = form.querySelector(".form-error");
       submitBtn.textContent = "Sending...";
       submitBtn.disabled = true;
+      if(errorBox) errorBox.textContent = "";
 
-      setTimeout(function(){
+      var payload = {};
+      new FormData(form).forEach(function(v, k){ payload[k] = String(v); });
+      payload.website = form.querySelector('[name="website"]') ? form.querySelector('[name="website"]').value : "";
+
+      fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function(res){
+        if(!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      }).then(function(){
         form.style.display = "none";
         var success = document.querySelector(".form-success");
-        if(success) success.classList.add("is-shown");
+        if(success){
+          success.classList.add("is-shown");
+          success.setAttribute("tabindex", "-1");
+          success.focus();
+        }
+      }).catch(function(){
         submitBtn.textContent = originalText;
         submitBtn.disabled = false;
-      }, 900);
+        if(errorBox){
+          errorBox.textContent = "Sorry, the message could not be sent. Email us at javabriquettes@gmail.com or message us on WhatsApp.";
+        }else{
+          alert("Sorry, the message could not be sent. Email us at javabriquettes@gmail.com.");
+        }
+      });
     });
 
     form.querySelectorAll("input,textarea,select").forEach(function(f){

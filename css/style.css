@@ -128,7 +128,7 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-.01e
 }
 .nav__inner{width:100%;max-width:var(--container-w);margin-inline:auto;padding-inline:24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:1.06rem;color:var(--color-secondary)}
-.brand__mark{width:38px;height:38px;border-radius:10px;object-fit:contain;flex-shrink:0;background:linear-gradient(155deg,var(--color-primary),var(--color-primary-dark));padding:4px}
+.brand__mark{width:38px;height:38px;border-radius:10px;object-fit:contain;flex-shrink:0;background:#fff;padding:3px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .brand__mark[src=""],.brand__mark:not([src]){display:none}
 .brand__text small{display:block;font-family:var(--font-body);font-weight:500;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-muted)}
 
@@ -463,6 +463,8 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-.01e
 .note-box{border-left:3px solid var(--color-accent);background:var(--color-bg-alt);border-radius:0 var(--radius-md) var(--radius-md) 0;padding:18px 22px}
 .note-box p{margin:0;font-size:.94rem;color:var(--color-text-muted)}
 .note-box strong{color:var(--color-secondary)}
+.form-error{color:#b42318;font-size:.9rem;line-height:1.5;margin:10px 0 0;min-height:1.1em}
+.form-error:empty{display:none}
 
 /* ---------- Forms ---------- */
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
