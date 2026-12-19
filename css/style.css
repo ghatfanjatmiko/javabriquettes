@@ -453,6 +453,17 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-.01e
 .table-wrap{overflow-x:auto;border:1px solid var(--color-border);border-radius:var(--radius-md)}
 .table-wrap .table-clean{min-width:640px}
 
+/* ---------- Price catalogue ---------- */
+.catalogue-block{margin-bottom:64px}
+.catalogue-block:last-of-type{margin-bottom:40px}
+.catalogue-block h3{font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.2;margin:14px 0 10px}
+.catalogue-block > p{color:var(--color-text-muted);max-width:720px;margin-bottom:24px}
+.catalogue-block .table-clean td:first-child{color:var(--color-secondary)}
+.price{font-family:var(--font-display);font-weight:700;color:var(--color-primary);white-space:nowrap}
+.note-box{border-left:3px solid var(--color-accent);background:var(--color-bg-alt);border-radius:0 var(--radius-md) var(--radius-md) 0;padding:18px 22px}
+.note-box p{margin:0;font-size:.94rem;color:var(--color-text-muted)}
+.note-box strong{color:var(--color-secondary)}
+
 /* ---------- Forms ---------- */
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .form-field{display:flex;flex-direction:column;gap:8px}
